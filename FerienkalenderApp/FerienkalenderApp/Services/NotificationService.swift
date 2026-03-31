@@ -22,20 +22,28 @@ final class NotificationService {
     }
 
     /// Sendet eine Benachrichtigung für eine neue Buchung
+    /// Zeigt: Objekt, Wohnung, Zeitraum und Jahresauslastung (z.B. 122/365, 34%)
     func sendNewBookingNotification(
         booking: Booking,
         apartmentName: String,
-        propertyName: String
+        propertyName: String,
+        occupancy: (bookedNights: Int, totalNights: Int, percentage: Int)
     ) async {
         guard await isAuthorized() else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = "Neue Buchung"
 
-        let location = propertyName.isEmpty
-            ? apartmentName
-            : "\(propertyName) – \(apartmentName)"
+        // Titel: Objekt + Wohnung
+        if propertyName.isEmpty {
+            content.title = "Neue Buchung: \(apartmentName)"
+        } else {
+            content.title = "\(propertyName) – \(apartmentName)"
+        }
 
+        // Subtitle: Portal
+        content.subtitle = "Neue Buchung via \(booking.portalName)"
+
+        // Body: Zeitraum + Auslastung
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "de_DE")
         formatter.dateStyle = .medium
@@ -43,13 +51,17 @@ final class NotificationService {
         let checkInStr = formatter.string(from: booking.checkIn)
         let checkOutStr = formatter.string(from: booking.checkOut)
 
+        var bodyLines: [String] = []
+
         if !booking.guestName.isEmpty {
-            content.body = "\(booking.guestName) in \(location)\n\(checkInStr) – \(checkOutStr) (\(booking.nights) Nächte)"
-        } else {
-            content.body = "\(location)\n\(checkInStr) – \(checkOutStr) (\(booking.nights) Nächte)"
+            bodyLines.append("Gast: \(booking.guestName)")
         }
 
-        content.subtitle = booking.portalName
+        bodyLines.append("\(checkInStr) – \(checkOutStr) (\(booking.nights) Nächte)")
+        bodyLines.append("Auslastung: \(occupancy.bookedNights)/\(occupancy.totalNights) Nächte, \(occupancy.percentage)%")
+
+        content.body = bodyLines.joined(separator: "\n")
+
         content.sound = .default
         content.categoryIdentifier = "NEW_BOOKING"
 

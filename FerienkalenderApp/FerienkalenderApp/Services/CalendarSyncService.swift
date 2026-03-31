@@ -76,12 +76,15 @@ final class CalendarSyncService: ObservableObject {
 
             // Push-Benachrichtigungen für neue Buchungen
             for booking in newBookings {
-                let apartmentName = feed.apartment?.name ?? "Unbekannt"
-                let propertyName = feed.apartment?.property?.name ?? ""
+                let apartment = feed.apartment
+                let apartmentName = apartment?.name ?? "Unbekannt"
+                let propertyName = apartment?.property?.name ?? ""
+                let occupancy = apartment?.yearOccupancy ?? (0, 365, 0)
                 await notificationService.sendNewBookingNotification(
                     booking: booking,
                     apartmentName: apartmentName,
-                    propertyName: propertyName
+                    propertyName: propertyName,
+                    occupancy: occupancy
                 )
             }
 
