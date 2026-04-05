@@ -67,6 +67,7 @@ struct PropertyDetailView: View {
                 }
             }
         }
+        .toolbar(.visible, for: .tabBar)
         .sheet(isPresented: $showAddApartment) {
             AddApartmentView(property: property)
         }

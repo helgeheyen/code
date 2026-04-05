@@ -11,8 +11,19 @@ struct ApartmentDetailView: View {
     @StateObject private var syncService = CalendarSyncService()
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Tab-Auswahl
+        Group {
+            switch selectedTab {
+            case 0:
+                bookingsList
+            case 1:
+                ScrollView {
+                    CalendarOverviewView(apartment: apartment)
+                }
+            default:
+                feedsList
+            }
+        }
+        .safeAreaInset(edge: .top) {
             Picker("Ansicht", selection: $selectedTab) {
                 Text("Buchungen").tag(0)
                 Text("Kalender").tag(1)
@@ -20,17 +31,10 @@ struct ApartmentDetailView: View {
             }
             .pickerStyle(.segmented)
             .padding()
-
-            switch selectedTab {
-            case 0:
-                bookingsList
-            case 1:
-                CalendarOverviewView(apartment: apartment)
-            default:
-                feedsList
-            }
+            .background(.bar)
         }
         .navigationTitle(apartment.name)
+        .toolbar(.visible, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {

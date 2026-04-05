@@ -48,14 +48,18 @@ struct AllBookingsView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                Picker("Filter", selection: $filter) {
-                    ForEach(BookingFilter.allCases, id: \.self) { f in
-                        Text(f.rawValue).tag(f)
+            List {
+                Section {
+                    Picker("Filter", selection: $filter) {
+                        ForEach(BookingFilter.allCases, id: \.self) { f in
+                            Text(f.rawValue).tag(f)
+                        }
                     }
+                    .pickerStyle(.segmented)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .padding()
                 }
-                .pickerStyle(.segmented)
-                .padding()
 
                 if filteredBookings.isEmpty {
                     ContentUnavailableView {
@@ -64,7 +68,7 @@ struct AllBookingsView: View {
                         Text("Es gibt keine \(filter.rawValue.lowercased())en Buchungen.")
                     }
                 } else {
-                    List(filteredBookings) { booking in
+                    ForEach(filteredBookings) { booking in
                         NavigationLink(destination: BookingDetailView(booking: booking)) {
                             HStack {
                                 BookingRowView(booking: booking)
@@ -98,6 +102,7 @@ struct AllBookingsView: View {
                     }
                 }
             }
+            .toolbar(.visible, for: .tabBar)
             .refreshable {
                 await syncService.syncAll(modelContext: modelContext)
             }

@@ -75,6 +75,7 @@ struct BookingDetailView: View {
         }
         .navigationTitle("Buchungsdetails")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .tabBar)
         .onAppear {
             booking.isNew = false
         }
