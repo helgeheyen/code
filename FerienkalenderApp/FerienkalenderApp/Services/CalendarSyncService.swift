@@ -44,7 +44,11 @@ final class CalendarSyncService: ObservableObject {
             await syncFeed(feed, modelContext: modelContext)
         }
 
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            syncErrors.append("Speicherfehler: \(error.localizedDescription)")
+        }
     }
 
     /// Synchronisiert einen einzelnen Kalenderfeed
@@ -111,6 +115,12 @@ final class CalendarSyncService: ObservableObject {
         let existingUIDs = Set(existingBookings.map(\.uid))
 
         var newBookings: [Booking] = []
+
+        // Schutz: Wenn der Feed keine Events liefert, bestehende Buchungen nicht löschen
+        // (kann passieren bei Server-Problemen oder temporär leeren Feeds)
+        if events.isEmpty && !existingBookings.isEmpty {
+            return []
+        }
 
         for event in events {
             if existingUIDs.contains(event.uid) {

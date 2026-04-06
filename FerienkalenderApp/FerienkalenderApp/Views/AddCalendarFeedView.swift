@@ -119,6 +119,7 @@ struct AddCalendarFeedView: View {
         )
         feed.apartment = apartment
         modelContext.insert(feed)
+        try? modelContext.save()
         dismiss()
     }
 }
