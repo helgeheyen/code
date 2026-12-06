@@ -55,7 +55,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <dt>Durchgang</dt><dd>ca. 140–155 cm</dd>
 <dt>Eichenablage</dt><dd>40 × 250 mm, Oberkante 150 (Küche) bzw. 140 (Bar)</dd>
 </dl>
-<div class="note"><b>Warum die Bar 4 cm niedriger ist:</b> das Fenster rechts beginnt 25 cm von der Barwand mit 89 cm Brüstung. Bei 87 cm läuft die Barplatte unter der Fensterbank durch, der Flügel kann aufgehen.</div>
+<div class="note"><b>Warum die Bar 4 cm niedriger ist:</b> das Fenster rechts beginnt 25 cm von der Barwand (86 × 145 cm, Brüstung 89, Sturz also bei 234 cm). Bei 87 cm läuft die Barplatte 2 cm unter der Fensterbank durch, der Flügel schwenkt frei darüber. Innenfensterbank ggf. kürzen oder als Eichenleiste bündig mit der Barplatte ausführen. Die Bar-Ablage auf 140 endet vor der Fensterleibung.</div>
 <div class="note"><b>Schiefe Wände:</b> nur die Ecke oben links ist rechtwinklig (oben 206,5 vs. unten 195). Arbeitsplatten nicht nach Zahlen sägen, sondern mit einer Schablone aus Hartfaser an die Seitenwände anreißen.</div>
 </div></div></section>
 
@@ -138,7 +138,7 @@ let s=`<polygon points="${P}" fill="none" stroke="var(--line)" stroke-width="2.5
 s+=`<line x1="0" y1="124.5" x2="0" y2="196.5" stroke="var(--bg)" stroke-width="5"/><path d="M0 124.5 A72 72 0 0 1 72 196.5" fill="none" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="6" y="160" font-size="9">Tür 72</text>`;
 s+=`<line x1="-1" y1="196.5" x2="-1" y2="266.5" stroke="var(--warn)" stroke-width="5"/><text x="-44" y="234" font-size="9">Element 70?</text>`;
 const wx=t=>206.5+(195-206.5)*t, wy=t=>284.3*t;
-s+=`<line x1="${wx(173.5/284.5)}" y1="${wy(173.5/284.5)}" x2="${wx(259.5/284.5)}" y2="${wy(259.5/284.5)}" stroke="#7fb3d5" stroke-width="6"/><text x="208" y="220" font-size="9">Fenster 86</text><text x="208" y="231" font-size="9">BH 89</text>`;
+s+=`<line x1="${wx(173.5/284.5)}" y1="${wy(173.5/284.5)}" x2="${wx(259.5/284.5)}" y2="${wy(259.5/284.5)}" stroke="#7fb3d5" stroke-width="6"/><text x="208" y="220" font-size="9">Fenster 86 × 145</text><text x="208" y="231" font-size="9">BH 89</text>`;
 // Kochzeile
 s+=`<rect x="0" y="0" width="205" height="56" fill="var(--yel)" opacity=".85"/><rect x="0" y="0" width="206.5" height="4" fill="var(--oak)"/><rect x="0" y="0" width="206.5" height="60" fill="none" stroke="var(--oak)" stroke-width="1.5"/>`;
 s+=`<rect x="56" y="18" width="40" height="28" rx="5" fill="none" stroke="#1d2433"/><circle cx="76" cy="10" r="2" fill="#1d2433"/>`;
