@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Küche Multiplex & Linoleum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Werkstattplan, sachlich, präzise, mit Freude am Material
+   IDEA: ein Tischler-Bauplan auf Packpapier, Maße in cm, Material als Farbmuster
+   PICTURE: maßstäblicher Grundriss + zwei Ansichten in Linoleum-Gelb, Eiche, Birke
+   COLOUR and TYPE: Senfgelb #e2a817 (Linoleum), Eiche #b9874f, Birkenkante #ecdcc0, Tinte #1d2433; Archivo 800 + Source Sans 3
+   LAYOUT: Titelband, Grundriss | Kennzahlen, Ansichten, Details, Zuschnitt, Kosten, Ablauf */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#17150f);--pan:light-dark(#fffaf0,#221f17);--ink:light-dark(#1d2433,#efe7d6);--mut:light-dark(#5d5a52,#b1a994);--yel:#e2a817;--oak:#b9874f;--bir:light-dark(#ecdcc0,#cdb98f);--line:light-dark(#1d2433,#efe7d6);--warn:light-dark(#a33b12,#f08a5d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}h2{font-size:28px;font-weight:800;margin-top:.2em}h3{font-size:19px;font-weight:500}
+.top{background:var(--yel);color:#1d2433}.top p{max-width:68ch;margin:.3em 0}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--ink)}.scroll a{color:var(--bg);text-decoration:none;font-weight:600;white-space:nowrap}
+.g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--pan);border-radius:10px;padding:20px}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Source Sans 3",sans-serif;fill:var(--ink)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.note{border-left:4px solid var(--warn);padding:8px 14px;background:var(--pan);margin:14px 0}
+.note b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:top}
+th{font-weight:600;color:var(--mut)}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0;font-size:17px}.big{font:800 clamp(34px,6vw,56px)/1 Archivo,sans-serif}
+ol li{margin-bottom:8px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-top:10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+small{color:var(--mut)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band top"><div class="wrap">
+<h1>Zweizeilige Küche: Kochzeile oben, Kaffeebar unten</h1>
+<p>Korpusse aus 19 mm Birke-Multiplex, Fronten mit gelbem Möbellinoleum bezogen, Arbeitsplatten, Ablagen und Steckdosenbrett aus 40 mm Eiche. Keine Oberschränke.</p>
+<p><b>Material und Beschläge rund 5.100–8.300 €</b>, ohne Faema und ohne Elektriker-/Installateurstunden.</p>
+</div></header>
+<nav class="scroll"><a href="#grundriss">Grundriss</a><a href="#ansichten">Ansichten</a><a href="#details">Details</a><a href="#zuschnitt">Zuschnitt</a><a href="#kosten">Kosten</a><a href="#ablauf">Bauablauf</a><a href="#offen">Offene Punkte</a></nav>
+
+<section class="band" id="grundriss"><div class="wrap g2">
+<div class="card"><svg viewBox="-48 -40 310 365" id="plan" aria-label="Grundriss"></svg>
+<div class="legend"><span><i style="background:var(--yel)"></i>Korpus/Front</span><span><i style="background:var(--oak)"></i>Eiche</span><span><i style="background:#7fb3d5"></i>Fenster</span></div>
+<small>Grundriss nach deiner Skizze, Maße in cm, Raum leicht schiefwinklig</small></div>
+<div>
+<h2>Aufteilung</h2>
+<dl class="kv">
+<dt>Kochzeile (Wand 206,5)</dt><dd>Müll 45 · Spüle 60 · Schubladen 40 · Kochfeld 60 · Passleiste 1,5</dd>
+<dt>Kaffeebar (Wand 195)</dt><dd>Maschine 60 · Abklopfer 40 · Schubladen 45 · Auszüge 48 · Passleiste 2</dd>
+<dt>Höhe Kochzeile</dt><dd>91 cm = Sockel 10 + Korpus 77 + Platte 4</dd>
+<dt>Höhe Kaffeebar</dt><dd>87 cm = Sockel 10 + Korpus 73 + Platte 4</dd>
+<dt>Tiefe</dt><dd>Korpus 56, Platte 60, mit Steckdosenbrett 64</dd>
+<dt>Durchgang</dt><dd>ca. 140–155 cm</dd>
+<dt>Eichenablage</dt><dd>40 × 250 mm, Oberkante 150 (Küche) bzw. 140 (Bar)</dd>
+</dl>
+<div class="note"><b>Warum die Bar 4 cm niedriger ist:</b> das Fenster rechts beginnt 25 cm von der Barwand mit 89 cm Brüstung. Bei 87 cm läuft die Barplatte unter der Fensterbank durch, der Flügel kann aufgehen.</div>
+<div class="note"><b>Schiefe Wände:</b> nur die Ecke oben links ist rechtwinklig (oben 206,5 vs. unten 195). Arbeitsplatten nicht nach Zahlen sägen, sondern mit einer Schablone aus Hartfaser an die Seitenwände anreißen.</div>
+</div></div></section>
+
+<section class="band" id="ansichten" style="background:var(--pan)"><div class="wrap">
+<h2>Ansichten</h2>
+<h3>Kochzeile, Wand oben</h3><svg viewBox="-10 -12 230 190" id="el1" aria-label="Ansicht Kochzeile"></svg>
+<h3 style="margin-top:28px">Kaffeebar, Wand unten</h3><svg viewBox="-10 -12 230 190" id="el2" aria-label="Ansicht Kaffeebar"></svg>
+<small>Fronten grifflos mit Tip-On; Fugen 3 mm; Multiplex-Kanten der Fronten sichtbar und geölt.</small>
+</div></section>
+
+<section class="band" id="details"><div class="wrap g2">
+<div class="card"><h3>Schnitt Steckdosenbrett</h3><svg viewBox="-10 -10 120 80" id="sec" aria-label="Schnitt Steckdosenbrett"></svg>
+<small>Brett 40 × 250 mm hinten auf der Arbeitsplatte, verdübelt (Domino), Wandseite mit Kabelkanal</small></div>
+<div>
+<h3>Steckdosen- und LED-Brett</h3>
+<p>Ich habe „am Ende der Arbeitsplatte“ als <b>hintere Kante entlang der Wand</b> gelesen: ein 25 cm hohes Eichenbrett als Aufkantung über die ganze Kochzeile.</p>
+<ul>
+<li>4 Möbel-Einbausteckdosen (flach, Einbautiefe max. 35 mm) in der Front, Ausfräsung von vorn, Kabelkanal 20 × 25 mm wandseitig eingefräst.</li>
+<li>In der Oberkante eine 12 mm breite Nut für ein Alu-LED-Profil mit 24 V COB-Streifen (2700–3000 K). Es strahlt die Wand bis zur Eichenablage an.</li>
+<li>Netzteil im Müllkorpus erreichbar, Schalter als Touch-/Sensorschalter unter der Platte.</li>
+<li>Willst du es lieber als senkrechte Wange am Zeilenende: gleiche Technik, Brett 60 × 25 cm, quer gestellt.</li>
+</ul>
+<h3>Kaffeebar</h3>
+<ul>
+<li>Abklopfer: Ausschnitt Ø ca. 110 mm in der Eichenplatte, Edelstahl-Einbau-Abschlagrohr mit Gummistange, Auffangbehälter im Auszug darunter.</li>
+<li>Faema E61 auf dem 60er-Korpus. Darin: Wasserfilter, Festwasser-/Ablaufanschluss falls gewünscht, Kabeldurchlass 60 mm in der Platte.</li>
+<li>Eigener 16-A-Stromkreis für die Maschine. Platte rund um die Maschine 3× mit Hartwachsöl behandeln.</li>
+</ul>
+</div></div></section>
+
+<section class="band" id="zuschnitt" style="background:var(--pan)"><div class="wrap">
+<h2>Zuschnittliste Korpusse</h2>
+<p>Pro Korpus: Seiten über den Boden, Boden zwischen den Seiten, zwei vordere/hintere Traversen statt Deckel, Rückwand 8 mm eingenutet. Maße in mm, Breite × Höhe/Tiefe.</p>
+<table class="stack"><thead><tr><th>Korpus</th><th>Seiten 2×</th><th>Boden 1×</th><th>Traversen 2×</th><th>Rückwand 8 mm</th><th>Front(en) Linoleum</th></tr></thead><tbody id="cut"></tbody></table>
+<p><small>Sockel: 19 mm Multiplex, 100 hoch, 60 mm zurückversetzt auf Möbelfüßen. Fronten überdecken die Korpusvorderkante; die Fugen sind schon abgezogen.</small></p>
+</div></section>
+
+<section class="band" id="kosten"><div class="wrap g2">
+<div>
+<h2>Kosten</h2>
+<p>Schätzung für Material in Deutschland, Stand Ende 2026. Spannen ergeben sich aus Händler und Qualität.</p>
+<div class="card"><div class="big" id="tot"></div><small>Summe ohne Faema, ohne Fachfirma</small></div>
+<div class="note"><b>Nicht enthalten:</b> Elektriker für Herdanschluss und neuen 16-A-Kreis (typisch 300–600 €), ggf. Backofen (400–800 €), Werkzeug wie Oberfräse/Domino.</div>
+</div>
+<table class="stack"><thead><tr><th>Position</th><th>Menge</th><th class="n">von €</th><th class="n">bis €</th></tr></thead><tbody id="cost"></tbody>
+<tfoot><tr><td>Summe</td><td></td><td class="n" id="lo"></td><td class="n" id="hi"></td></tr></tfoot></table>
+</div></section>
+
+<section class="band" id="ablauf"><div class="wrap">
+<h2>Bauablauf</h2>
+<ol>
+<li><b>Aufmaß:</b> Diagonalen, Wandwinkel, Bodenebenheit, Lage von Wasser, Abfluss und Steckdosen. Hartfaser-Schablone für beide Arbeitsplatten.</li>
+<li><b>Installation:</b> Elektriker legt Herdanschluss, 16-A-Kreis Bar, Zuleitung Steckdosenbrett und LED-Netzteil. Wasser/Abfluss Spüle, optional Bar.</li>
+<li><b>Zuschnitt:</b> Multiplex vom Händler zuschneiden lassen (Liste oben), Nuten für Rückwände selbst fräsen.</li>
+<li><b>Korpusse:</b> Bohrungen für Topfbänder und Auszüge mit Schablone, verleimen und mit Domino/Schrauben verbinden, Kanten schleifen und ölen.</li>
+<li><b>Fronten:</b> Linoleum ein paar Tage ins Raumklima, mit Kontaktkleber oder Linoleum-Dispersionskleber auf Multiplex, bündig fräsen (Bündigfräser, Kante leicht fasen), mit Linoleum-Pflege versiegeln. Rückseite mit Gegenzug (Linoleum oder Öl) gegen Verzug.</li>
+<li><b>Stellen:</b> Korpusse auf Füße, ausnivellieren, untereinander verschrauben, an der Wand fixieren.</li>
+<li><b>Arbeitsplatten:</b> nach Schablone zuschneiden, Ausschnitte für Spüle, Kochfeld, Abklopfer, Kabel. Schnittkanten im Spülenbereich doppelt ölen. Langlöcher in der Befestigung, weil Eiche quer arbeitet.</li>
+<li><b>Steckdosenbrett & Ablagen:</b> Brett fräsen (Kanal, Dosen, LED-Nut), verdübeln. Ablagen auf verdeckte Regalträger, mind. 3 pro Brett in Ziegel/Beton.</li>
+<li><b>Geräte & Fronten:</b> Spüle, Armatur, Kochfeld, Abklopfer, Fronten einhängen, Tip-On justieren, Elektriker schließt an.</li>
+</ol>
+</div></section>
+
+<section class="band" id="offen" style="background:var(--pan)"><div class="wrap">
+<h2>Offene Punkte</h2>
+<ul>
+<li>Was ist das 70-cm-Element links unten? Falls Heizkörper: Bar-Korpus dort mit Lüftungsschlitzen oder Bar links 70 cm kürzer.</li>
+<li>Faema E61 ein- oder zweigruppig? Zweigruppig braucht ca. 80 cm Breite: dann Maschinenkorpus 80 und Schubladen 45 → 25 cm.</li>
+<li>Backofen gewünscht? Dann unter das Kochfeld statt der zwei Auszüge.</li>
+<li>Ist die 72-cm-Öffnung links die Tür? Ich habe sie so gezeichnet.</li>
+</ul>
+</div></section>
+
+<script>{
+const $=id=>document.getElementById(id);
+// Grundriss
+const BR=[195,284.3];
+const P=`0,0 206.5,0 ${BR} 0,266.5`;
+let s=`<polygon points="${P}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`;
+s+=`<line x1="0" y1="124.5" x2="0" y2="196.5" stroke="var(--bg)" stroke-width="5"/><path d="M0 124.5 A72 72 0 0 1 72 196.5" fill="none" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="6" y="160" font-size="9">Tür 72</text>`;
+s+=`<line x1="-1" y1="196.5" x2="-1" y2="266.5" stroke="var(--warn)" stroke-width="5"/><text x="-44" y="234" font-size="9">Element 70?</text>`;
+const wx=t=>206.5+(195-206.5)*t, wy=t=>284.3*t;
+s+=`<line x1="${wx(173.5/284.5)}" y1="${wy(173.5/284.5)}" x2="${wx(259.5/284.5)}" y2="${wy(259.5/284.5)}" stroke="#7fb3d5" stroke-width="6"/><text x="208" y="220" font-size="9">Fenster 86</text><text x="208" y="231" font-size="9">BH 89</text>`;
+// Kochzeile
+s+=`<rect x="0" y="0" width="205" height="56" fill="var(--yel)" opacity=".85"/><rect x="0" y="0" width="206.5" height="4" fill="var(--oak)"/><rect x="0" y="0" width="206.5" height="60" fill="none" stroke="var(--oak)" stroke-width="1.5"/>`;
+s+=`<rect x="56" y="18" width="40" height="28" rx="5" fill="none" stroke="#1d2433"/><circle cx="76" cy="10" r="2" fill="#1d2433"/>`;
+[[155,22],[185,22],[155,40],[185,40]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#1d2433"/>`);
+s+=`<text x="103" y="78" text-anchor="middle" font-size="10">Kochzeile · Spüle · Kochfeld</text>`;
+// Bar (an Unterwand, vereinfacht parallel)
+s+=`<g transform="rotate(${Math.atan2(17.8,195)*180/Math.PI} 0 266.5)"><rect x="0" y="210.5" width="193" height="56" fill="var(--yel)" opacity=".85"/><rect x="0" y="206.5" width="195" height="60" fill="none" stroke="var(--oak)" stroke-width="1.5"/>
+<rect x="6" y="214" width="48" height="44" rx="3" fill="#2b2b2b"/><text x="30" y="240" text-anchor="middle" font-size="8" style="fill:#fff">E61</text><circle cx="80" cy="230" r="5.5" fill="none" stroke="#1d2433" stroke-width="1.5"/>
+<text x="97" y="196" text-anchor="middle" font-size="10">Kaffeebar</text></g>`;
+s+=`<text x="103" y="-22" text-anchor="middle" font-size="11" font-weight="600">206,5</text><text x="98" y="312" text-anchor="middle" font-size="11" font-weight="600">195</text><text x="-10" y="62" text-anchor="end" font-size="10">124,5</text>`;
+s+=`<text x="103" y="150" text-anchor="middle" font-size="10" fill-opacity=".7">Durchgang ≈ 150</text>`;
+$('plan').innerHTML=s;
+
+// Ansichten
+function elev(id,mods,H,shelf,upstand,extra){
+ const base=175, k=H-14; let x=0, o=`<line x1="-8" y1="${base}" x2="218" y2="${base}" stroke="var(--line)" stroke-width="1.5"/>`;
+ const W=mods.reduce((a,m)=>a+m.w,0);
+ o+=`<rect x="0" y="${base-10}" width="${W}" height="10" fill="#555" opacity=".5"/>`;
+ mods.forEach(m=>{
+  const n=m.f.length; let y=base-10-k, fh=(k-0.3*(n-1))/n;
+  m.f.forEach((r,i)=>{const h=k*r-0.3; o+=`<rect x="${x+0.15}" y="${y}" width="${m.w-0.3}" height="${h}" fill="var(--yel)" stroke="#9c7410" stroke-width=".4"/>`; y+=k*r;});
+  o+=`<text x="${x+m.w/2}" y="${base-10-k/2}" text-anchor="middle" font-size="5.5" style="fill:#1d2433">${m.t}</text><text x="${x+m.w/2}" y="${base+8}" text-anchor="middle" font-size="5">${m.w}</text>`;
+  x+=m.w;});
+ const top=base-H;
+ o+=`<rect x="0" y="${top}" width="${W+(id=='el1'?1.5:2)}" height="4" fill="var(--oak)"/>`;
+ if(upstand){o+=`<rect x="0" y="${top-25}" width="206.5" height="25" fill="var(--oak)" opacity=".75"/><line x1="2" y1="${top-25}" x2="204" y2="${top-25}" stroke="#ffd36a" stroke-width="1.6"/>`;
+  [30,75,135,180].forEach(cx=>o+=`<rect x="${cx-4}" y="${top-16}" width="8" height="8" rx="1.5" fill="#f4f1ea" stroke="#333" stroke-width=".4"/>`);
+  o+=`<text x="103" y="${top-28}" text-anchor="middle" font-size="5">LED-Nut oben · 4 Einbausteckdosen</text>`;}
+ o+=`<rect x="0" y="${base-shelf}" width="206.5" height="4" fill="var(--oak)"/><text x="210" y="${base-shelf+3}" font-size="5">${shelf}</text>`;
+ o+=`<text x="210" y="${top+3}" font-size="5">${H}</text>`;
+ o+=extra||'';
+ $(id).innerHTML=o;}
+elev('el1',[{w:45,t:'Müll',f:[1]},{w:60,t:'Spüle',f:[1]},{w:40,t:'Schubladen',f:[.25,.35,.4]},{w:60,t:'Kochfeld',f:[.4,.6]}],91,150,true,
+ `<rect x="62" y="82" width="36" height="2.5" fill="#888"/><path d="M80 84 v-16 h8" fill="none" stroke="#888" stroke-width="1.6"/><rect x="152" y="82.5" width="54" height="1.5" fill="#222"/>`);
+elev('el2',[{w:60,t:'Maschine',f:[1]},{w:40,t:'Abklopfer',f:[1]},{w:45,t:'Schubladen',f:[.25,.35,.4]},{w:48,t:'Auszüge',f:[.5,.5]}],87,140,false,
+ `<rect x="6" y="40" width="46" height="44" rx="2" fill="#2b2b2b"/><rect x="10" y="36" width="38" height="4" fill="#888"/><path d="M29 66 v6" stroke="#ccc" stroke-width="2"/><text x="29" y="56" text-anchor="middle" font-size="5" style="fill:#fff">Faema E61</text><rect x="74" y="86" width="12" height="3" fill="#888"/><rect x="150" y="62" width="14" height="26" rx="2" fill="#555"/><text x="157" y="58" text-anchor="middle" font-size="4.5">Mühle</text>`);
+
+// Schnitt
+$('sec').innerHTML=`<rect x="100" y="-5" width="8" height="75" fill="#bbb"/><rect x="38" y="40" width="62" height="4" fill="var(--oak)"/><rect x="40" y="44" width="56" height="25" fill="var(--yel)" opacity=".6"/>
+<rect x="96" y="15" width="4" height="25" fill="var(--oak)"/><rect x="98" y="22" width="2" height="2.5" fill="var(--bg)"/><rect x="96.6" y="15" width="1.4" height="1.4" fill="#ffd36a"/>
+<rect x="95" y="27" width="1.2" height="5" fill="#f4f1ea" stroke="#333" stroke-width=".3"/>
+<path d="M97 15 L80 -5" stroke="#ffd36a" stroke-width=".8" stroke-dasharray="1.5 1"/>
+<text x="20" y="10" font-size="4.5">LED-Profil in Nut</text><text x="62" y="31" font-size="4.5" text-anchor="end">Steckdose</text><text x="20" y="38" font-size="4.5">Platte 40</text><text x="70" y="58" font-size="4.5">Korpus 560</text><text x="85" y="21" font-size="4" text-anchor="end">Kanal</text><text x="104" y="76" font-size="4.5" text-anchor="middle">Wand</text>`;
+
+// Zuschnitt
+const mods=[['K1 Müll',450,770,[1]],['K2 Spüle',600,770,[1]],['K3 Schubladen',400,770,[.25,.35,.4]],['K4 Kochfeld',600,770,[.4,.6]],['B1 Maschine',600,730,[1]],['B2 Abklopfer',400,730,[1]],['B3 Schubladen',450,730,[.25,.35,.4]],['B4 Auszüge',480,730,[.5,.5]]];
+$('cut').innerHTML=mods.map(([n,w,h,f])=>`<tr><td>${n}</td><td>${h} × 560</td><td>${w-38} × 560</td><td>${w-38} × 100</td><td>${w-30} × ${h-10}</td><td>${f.map(r=>`${w-3} × ${Math.round(h*r-3)}`).join('<br>')}</td></tr>`).join('');
+
+// Kosten
+const C=[['Birke-Multiplex 19 mm, 250 × 125','6 Platten',780,1000],['Multiplex 12 mm (Schubkästen) + 8 mm Rückwände','1 + 1 Platte',180,260],['Zuschnittservice','pauschal',60,120],['Möbellinoleum (z. B. Forbo Furniture Linoleum), gelb','ca. 5 m² inkl. Verschnitt',330,450],['Kleber, Linoleumpflege','',70,110],['Eiche-Arbeitsplatte 40 mm, durchgehende Lamelle, 60 cm','ca. 4,2 lfm',950,1450],['Eiche 40 × 250 mm (Steckdosenbrett + 2 Ablagen)','ca. 6,3 lfm',380,600],['Verdeckte Regalträger','6–8 Stück',90,180],['Auszugsführungen (z. B. Blum Movento) + Tip-On','11 Auszüge',800,1150],['Topfbänder mit Tip-On','4 Stück',60,100],['Müll-Trennsystem 45','1',90,160],['Möbelfüße, Sockelclips','32 Stück',60,100],['Edelstahl-Unterbauspüle + Siphon','1',220,450],['Armatur','1',150,350],['Induktionskochfeld 60 cm','1',350,750],['Einbau-Abklopfer Edelstahl + Behälter','1',70,160],['Möbel-Einbausteckdosen + Leitung','4',160,300],['LED: COB-Streifen 24 V, Alu-Profil, Netzteil, Schalter','ca. 2 m',110,200],['Hartwachsöl für Eiche und Multiplex-Kanten','',70,120],['Schrauben, Dominos, Leim, Kleinteile','',150,250]];
+$('cost').innerHTML=C.map(([a,b,l,h])=>`<tr><td>${a}</td><td>${b}</td><td class="n">${l.toLocaleString('de-DE')}</td><td class="n">${h.toLocaleString('de-DE')}</td></tr>`).join('');
+const lo=C.reduce((a,c)=>a+c[2],0),hi=C.reduce((a,c)=>a+c[3],0),f=v=>v.toLocaleString('de-DE')+' €';
+$('lo').textContent=f(lo);$('hi').textContent=f(hi);$('tot').textContent=`${f(lo)} – ${f(hi)}`;
+}</script></body></html>
